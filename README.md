@@ -74,3 +74,10 @@ also on the iOS simulator:
 cd drivers/swift && xcodebuild test -scheme Nucleus-Package \
   -destination "platform=iOS Simulator,name=iPhone 16"
 ```
+
+## Licence
+
+The driver: MIT — see [LICENSE](LICENSE).  `NucleusEmbedded` (its XCFramework) is the database,
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/48e9cf041ef9b5cf580c605cc1ea41136ad9c08d/COPYRIGHT)): a program that
+opens a database in its own process with it is a work based on the
+database; one that only reaches a nucleus server is not.
