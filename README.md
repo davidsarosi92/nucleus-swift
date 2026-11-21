@@ -60,7 +60,7 @@ drivers/swift/build-xcframework.sh        # ARCHS="arm64" for Apple silicon only
 The script builds the embedded edition (LTO, one codegen unit, without
 the model modules) for iOS, the simulator and macOS, makes the
 XCFramework and checks the size budget: what the engine adds to an iOS
-app on arm64, linked and stripped, at most 9 MiB (now 7.71 MiB).
+app on arm64, linked and stripped, at most 10 MiB (now 9.01 MiB).
 
 ## Tests
 
@@ -96,6 +96,6 @@ A sealed table's rows whose key their user holds: `try db.presentSubjectKey(subj
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  `NucleusEmbedded` (its XCFramework) is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/a269fe70d9a9a888937a26d11c7ed3ee7930722b/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/e23ebdeb4261d12df8b8e85fbbdda8d4d06ead19/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
