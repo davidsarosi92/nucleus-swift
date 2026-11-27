@@ -93,9 +93,21 @@ if case .bytes(let sealed) = row[0] { print(try key.decrypt(sealed)) }   // .tex
 
 A sealed table's rows whose key their user holds: `try db.presentSubjectKey(subject, secret: secret)`.
 
+## Documents
+
+A collection's documents by MongoDB's requests (`CREATE COLLECTION`;
+nucleus DOCS.md §8.41, §10 *Documents*), in the connection's transaction:
+
+```swift
+let people = db.collection("people")
+try people.insertOne(#"{"name": "ann", "age": 34}"#)
+let found = try people.find(#"{"age": {"$gte": 30}}"#, FindOptions(sort: #"{"age": -1}"#, limit: 10))
+try people.updateOne(#"{"name": "ann"}"#, #"{"$inc": {"age": 1}}"#, upsert: true)
+```
+
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  `NucleusEmbedded` (its XCFramework) is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/e23ebdeb4261d12df8b8e85fbbdda8d4d06ead19/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/4ac23d3baedd1dd3b919a2b0ef599d430848f86d/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
