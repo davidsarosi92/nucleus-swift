@@ -60,7 +60,7 @@ drivers/swift/build-xcframework.sh        # ARCHS="arm64" for Apple silicon only
 The script builds the embedded edition (LTO, one codegen unit, without
 the model modules) for iOS, the simulator and macOS, makes the
 XCFramework and checks the size budget: what the engine adds to an iOS
-app on arm64, linked and stripped, at most 10 MiB (now 9.01 MiB).
+app on arm64, linked and stripped, at most 11 MiB (now 10.04 MiB).
 
 ## Tests
 
@@ -105,9 +105,26 @@ let found = try people.find(#"{"age": {"$gte": 30}}"#, FindOptions(sort: #"{"age
 try people.updateOne(#"{"name": "ann"}"#, #"{"$inc": {"age": 1}}"#, upsert: true)
 ```
 
+## Streams
+
+A stream's entries (`CREATE STREAM`; nucleus DOCS.md §8.43): appended in a
+transaction, numbered by its commit; a consumer group's next batch
+handled exactly once — the work's writes and the group's position
+committed together, a conflict with another consumer run again; a wait
+for the next entry that holds no transaction on the server:
+
+```swift
+let jobs = db.streamOf("jobs")
+try jobs.append(["name": .text("resize"), "image": .int(42)])
+try jobs.process("workers", limit: 100, timeoutMs: 30000) { entries in   // seq first
+    for e in entries { try db.query("INSERT INTO done VALUES ($1)", [e[0]]) }
+}                                                                          // entries processed
+_ = try jobs.wait(after: 0, timeoutMs: 1000)                               // the newest seq
+```
+
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  `NucleusEmbedded` (its XCFramework) is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/4ac23d3baedd1dd3b919a2b0ef599d430848f86d/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/1825cd0bcc12f1a6d93ad81f723d8686b0d07f96/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
