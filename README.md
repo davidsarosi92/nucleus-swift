@@ -141,9 +141,20 @@ let task = try jobs.take(leaseMs: 60000)[0]       // or by hand: take, then
 try jobs.fail(task, error: "timeout")             // finish(task) / fail(...): "retry" | "dead"
 ```
 
+## Live queries
+
+A query's result kept as the commits change it (nucleus DOCS.md §8.47):
+
+```swift
+let s = try db.subscribe("SELECT id, title FROM tasks WHERE done = $1", [.bool(false)])
+for change in try s.changes(timeoutMs: 30000) { print(change.diff, change.row) } // +1 came, -1 went
+print(s.rows)  // kept on this side
+try s.close()
+```
+
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  `NucleusEmbedded` (its XCFramework) is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/377ee0c80898d4e55a8a55d7ac87ad6f41ec7e6a/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/6a402378457d0d776dce0817c5d6ff37cff3cd22/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
