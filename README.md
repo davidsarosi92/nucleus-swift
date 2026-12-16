@@ -189,6 +189,6 @@ cluster").
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  `NucleusEmbedded` (its XCFramework) is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/9ff9e699b3fdce2a126a28c2b50e5c1195d8680c/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/206bea6cce76424ad0a1ad4ef03518856245c341/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
