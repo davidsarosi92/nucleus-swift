@@ -45,7 +45,8 @@ midnight), `timestamp` and `timestamptz` (`Date`),
 `json` (its text, for `JSONDecoder`), `ext(type:data:)` (another registered type).  `query` returns a
 `QueryResult` (`columns`, `rows`, `command`, `count`; a `Row` by
 position or column name); also `execute`, `executeMany`, `pipeline`,
-`cursor(sql, params, fetch:)` (`next()`, `all()`), `copy(sql, text:)` /
+`cursor(sql, params, fetch:)` (`next()`, `all()`; stopped by the next
+query, it throws when read again — 0.4.6, it ended before), `copy(sql, text:)` /
 `copy(sql, data:)`, `status`, `serverVersion`, `close()`.  Errors are
 `NucleusError` with `code` (SQLSTATE), `message` and `hint`.  No TLS in
 this build.
@@ -189,6 +190,6 @@ cluster").
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  `NucleusEmbedded` (its XCFramework) is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/206bea6cce76424ad0a1ad4ef03518856245c341/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/b201412fddb902cc4d8f52492b6de22056a1d4be/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
