@@ -51,6 +51,22 @@ query, it throws when read again — 0.4.6, it ended before), `copy(sql, text:)`
 `NucleusError` with `code` (SQLSTATE), `message` and `hint`.  No TLS in
 this build.
 
+## Cancelling a statement
+
+```swift
+let token = db.cancelToken()                      // of the next statement
+DispatchQueue.global().asyncAfter(deadline: .now() + 5) { try? token?.cancel() }
+try db.query("SELECT ...")                        // throws NucleusError, code 57014
+```
+
+It names that one alone: late, it stops nothing — never the
+statement after it — and early, the statement ends as it starts.  The
+server answers over a connection of its own (protocol version 17;
+nil from an older
+server and for a database in the app), the statement ends with `57014`, and the connection goes on.
+
+> **New in 0.4.8.** `Connection.cancelToken()`.
+
 ## Building the engine for iOS
 
 ```sh
@@ -190,6 +206,6 @@ cluster").
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  `NucleusEmbedded` (its XCFramework) is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/13e72fb290229215be86d08fa10ecde03d6b39df/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/2a5e60ba113235be24896a9be6ca6a01870f294d/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
