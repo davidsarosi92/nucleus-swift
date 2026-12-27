@@ -56,7 +56,7 @@ In Xcode: *File › Add Package Dependencies…*, with
 `https://github.com/davidsarosi92/nucleus-swift`.  In a `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/davidsarosi92/nucleus-swift", from: "0.1.3")
+.package(url: "https://github.com/davidsarosi92/nucleus-swift", from: "0.2.0")
 // …and in the target's dependencies, one or both:
 .product(name: "Nucleus", package: "nucleus-swift"),
 .product(name: "NucleusEmbedded", package: "nucleus-swift"),
@@ -240,6 +240,6 @@ cluster").
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  `NucleusEmbedded` (its XCFramework) is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/45158068c2ec53e5906f98842e28f3f825a61400/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/3cee95938df0b37c214871fb447ef42cf7c98b04/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
