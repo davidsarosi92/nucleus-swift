@@ -11,8 +11,7 @@ import Foundation
 import PackageDescription
 
 let here = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-let embedded = FileManager.default.fileExists(
-    atPath: here.appendingPathComponent("NucleusEmbedded.xcframework").path)
+let embedded = true
 
 var products: [Product] = [.library(name: "Nucleus", targets: ["Nucleus"])]
 var targets: [Target] = [
@@ -24,7 +23,7 @@ var targets: [Target] = [
 if embedded {
     products.append(.library(name: "NucleusEmbedded", targets: ["NucleusEmbedded"]))
     targets += [
-        .binaryTarget(name: "NucleusEmbeddedBinary", path: "NucleusEmbedded.xcframework"),
+        .binaryTarget(name: "NucleusEmbeddedBinary", url: "https://github.com/davidsarosi92/nucleus/releases/download/v0.5.7/NucleusEmbedded-0.2.6.xcframework.zip", checksum: "1cfb9ab56aedd88910f7d26eea7838c4e2e20a5d96fe89284359876149cdf651"),
         // nc_connect_io over the engine's nce_send / nce_recv.
         .target(name: "CNucleusEmbedded", dependencies: ["CNucleus", "NucleusEmbeddedBinary"]),
         .target(name: "NucleusEmbedded", dependencies: ["Nucleus", "CNucleusEmbedded", "NucleusEmbeddedBinary"]),
